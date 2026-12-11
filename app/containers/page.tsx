@@ -88,13 +88,14 @@ export default async function ContainersPage({
                 <input type="hidden" name="code" value={b.code} />
                 <select
                   name="state"
-                  defaultValue={b.state === "delayed" ? "on_hold" : b.state}
+                  defaultValue={b.state}
                   style={{ fontSize: 11.5, padding: "3px 6px", borderRadius: 7, border: "1px solid rgba(20,18,14,.15)", background: "#fff", color: "var(--ink)" }}
                 >
+                  <option value="in_transit">In transit</option>
                   <option value="in_yard">In the yard</option>
                   <option value="cleared">Cleared</option>
                   <option value="on_hold">On hold</option>
-                  <option value="in_transit">In transit</option>
+                  <option value="delayed">Delayed</option>
                 </select>
                 <button
                   type="submit"

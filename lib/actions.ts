@@ -12,7 +12,7 @@ async function log(kind: string, code: string, note: string) {
 export async function setBoxState(formData: FormData): Promise<void> {
   const code = String(formData.get("code") ?? "");
   const next = String(formData.get("state") ?? "") as Box["state"];
-  if (!code || !["in_yard", "cleared", "on_hold", "in_transit"].includes(next)) return;
+  if (!code || !["in_yard", "cleared", "on_hold", "in_transit", "delayed"].includes(next)) return;
   const db = await getDb();
   await db.collection<Box>(C.boxes).updateOne({ code }, { $set: { state: next, updatedAt: new Date().toISOString() } });
   await log("state", code, `Moved to ${next.replace("_", " ")} from the dock desk`);

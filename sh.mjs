@@ -1,0 +1,14 @@
+import puppeteer from "puppeteer-core";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox","--disable-dev-shm-usage","--font-render-hinting=none"], headless: true });
+const p = await b.newPage();
+await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+await p.goto("https://dockflow-cyan.vercel.app/containers", { waitUntil: "domcontentloaded", timeout: 60000 });
+await new Promise(s=>setTimeout(s,2000));
+console.log("placeholder:", await p.evaluate(()=>document.querySelector(".search, .topbar input, input")?.getAttribute("placeholder") ?? document.body.innerText.match(/Track container[^\n]*/)?.[0]));
+await p.screenshot({ path: "shots/live2/containers-phone.png" });
+const d = await b.newPage();
+await d.setViewport({ width: 1440, height: 900 });
+await d.goto("https://dockflow-cyan.vercel.app/containers", { waitUntil: "domcontentloaded", timeout: 60000 });
+await new Promise(s=>setTimeout(s,2000));
+await d.screenshot({ path: "shots/live2/containers-desktop.png" });
+await b.close();
