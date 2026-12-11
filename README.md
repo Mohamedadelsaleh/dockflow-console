@@ -4,7 +4,7 @@ Dockflow is a container terminal and vessel operations console. One screen shows
 
 ## What is on the screen
 
-- **Track bar** — a single box search, `#PSDU 518204`, with the active container chip.
+- **Track bar** — a single box search, `#DFDU 518204`, with the active container chip.
 - **Headline block** — the console's own line, typed on the same beat as the panels around it.
 - **Stat strip** — box integrity, reefer set point, yard dwell and the last survey date.
 - **Container record** — type, tare, status, max payload and capacity for the box in view.

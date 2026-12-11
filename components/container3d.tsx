@@ -221,7 +221,7 @@ export function Container3D({ zoom = 22.8 }: { zoom?: number }) {
       g.fillStyle = "#ffffff";
       g.textAlign = "right";
       g.font = "800 140px 'Helvetica Neue', Arial, sans-serif";
-      g.fillText("#PSDU", w - 62, 156);
+      g.fillText("#DFDU", w - 62, 156);
       g.fillText("518204", w - 62, 280);
       g.fillText("45G1", w - 62, 404);
       g.textAlign = "left";

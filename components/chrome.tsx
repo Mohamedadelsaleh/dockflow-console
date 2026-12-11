@@ -45,7 +45,7 @@ export function Chrome({ active }: { active: string }) {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="m9 6 6 6-6 6" /></svg>
           </span>
           <span className="field">
-            Track container <b>#PSDU 518204</b>
+            Track container <b>#DFDU 518204</b>
           </span>
           <span className="tool" style={{ width: 34, height: 34, background: "transparent" }}>
             <Icon d={I.chev} size={16} />
