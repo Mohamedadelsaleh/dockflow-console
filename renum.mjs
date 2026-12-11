@@ -1,0 +1,11 @@
+import { MongoClient } from "mongodb";
+import { readFileSync } from "node:fs";
+const env = Object.fromEntries(readFileSync(".env.local","utf8").split("\n").filter(l=>l.includes("=")).map(l=>[l.split("=")[0], l.slice(l.indexOf("=")+1)]));
+const c = new MongoClient(env.MONGODB_URI); await c.connect();
+const db = c.db(env.MONGODB_DB);
+const boxes = await db.collection("boxes").find({}).toArray();
+for (const b of boxes) if (b.code.startsWith("PSDU")) await db.collection("boxes").updateOne({_id:b._id},{$set:{code:b.code.replace("PSDU","DFDU")}});
+await db.collection("events").updateMany({}, [{$set:{code:{$replaceOne:{input:"$code",find:"PSDU",replacement:"DFDU"}}}}]).catch(()=>{});
+const left = await db.collection("boxes").countDocuments({code:/^PSDU/});
+console.log("boxes now:", await db.collection("boxes").countDocuments({}), "left PSDU:", left, "sample:", (await db.collection("boxes").findOne({})).code);
+await c.close();

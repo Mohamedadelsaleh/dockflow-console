@@ -24,7 +24,7 @@ const seg = (t: number, from: number, to: number) => ease((t - from) / (to - fro
 
 /* the headline types out between 3.6s and 5.0s */
 const HEAD = [
-  { ch: "P", c: "ai" }, { ch: "S", c: "ai" }, { ch: "_", c: "cur", cur: true },
+  { ch: "D", c: "ai" }, { ch: "F", c: "ai" }, { ch: "_", c: "cur", cur: true },
   { ch: "\u2009", c: "" }, { ch: "\u2192", c: "arrow" }, { ch: "\u2009", c: "" },
   { ch: "P", c: "" }, { ch: "o", c: "" }, { ch: "r", c: "" }, { ch: "t", c: "" },
   { ch: "\n", c: "" },
@@ -173,7 +173,7 @@ export default function HomeClient({ kpis, boxes }: Props) {
                 <span className="more"><Icon d={I.dots} size={18} /></span>
               </div>
               <div className="flat__id">Container ID</div>
-              <div className="flat__code">#{lead ? lead.code.replace(/\s+/g, "") : "PSDU5182044"}</div>
+              <div className="flat__code">#{lead ? lead.code.replace(/\s+/g, "") : "DFDU5182044"}</div>
               <div className="flat__photo" />
               <div className="flat__rows">
                 {record.map((r) => (

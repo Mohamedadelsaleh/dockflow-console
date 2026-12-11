@@ -27,7 +27,7 @@ const boxes = [];
 const seen = new Set();
 for (let i = 0; i < 48; i++) {
   let code;
-  do { code = `PSDU ${int(100000, 999999)} ${int(0, 9)}`; } while (seen.has(code));
+  do { code = `DFDU ${int(100000, 999999)} ${int(0, 9)}`; } while (seen.has(code));
   seen.add(code);
   const t = pick(terminals);
   const state = pick(states);
